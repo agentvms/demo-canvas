@@ -4,9 +4,11 @@ export interface CanvasViewport {
 	zoom: number;
 }
 
+export type ArrowheadStyle = 'single' | 'double' | 'none';
+
 export interface BaseCanvasElement {
 	id: string;
-	type: 'text' | 'image';
+	type: 'text' | 'image' | 'arrow';
 	x: number;
 	y: number;
 	width: number;
@@ -29,4 +31,15 @@ export interface ImageElement extends BaseCanvasElement {
 	objectFit: 'cover' | 'contain' | 'fill';
 }
 
-export type CanvasElement = TextElement | ImageElement;
+export interface ArrowElement extends BaseCanvasElement {
+	type: 'arrow';
+	startX: number;
+	startY: number;
+	endX: number;
+	endY: number;
+	color: string;
+	lineWidth: number;
+	arrowheadStyle: ArrowheadStyle;
+}
+
+export type CanvasElement = TextElement | ImageElement | ArrowElement;

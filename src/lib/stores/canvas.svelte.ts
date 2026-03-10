@@ -1,4 +1,4 @@
-import type { CanvasElement, TextElement, ImageElement, CanvasViewport } from '$lib/types';
+import type { CanvasElement, TextElement, ImageElement, ArrowElement, CanvasViewport } from '$lib/types';
 
 const MIN_ZOOM = 0.1;
 const MAX_ZOOM = 5.0;
@@ -13,6 +13,7 @@ function generateId(): string {
 let elements = $state<CanvasElement[]>([]);
 let viewport = $state<CanvasViewport>({ x: 0, y: 0, zoom: 1 });
 let selectedId = $state<string | null>(null);
+let activeTool = $state<'select' | 'arrow'>('select');
 
 export function getElements(): CanvasElement[] {
 	return elements;
@@ -125,4 +126,45 @@ export function deleteSelected(): void {
 	if (selectedId) {
 		deleteElement(selectedId);
 	}
+}
+
+export function getActiveTool(): 'select' | 'arrow' {
+	return activeTool;
+}
+
+export function setActiveTool(tool: 'select' | 'arrow'): void {
+	activeTool = tool;
+}
+
+export function addArrow(startX: number, startY: number, endX: number, endY: number): ArrowElement {
+	const PADDING = 20;
+	const minX = Math.min(startX, endX);
+	const minY = Math.min(startY, endY);
+	const maxX = Math.max(startX, endX);
+	const maxY = Math.max(startY, endY);
+
+	const x = minX - PADDING;
+	const y = minY - PADDING;
+	const width = maxX - minX + PADDING * 2;
+	const height = maxY - minY + PADDING * 2;
+
+	const element: ArrowElement = {
+		id: generateId(),
+		type: 'arrow',
+		x,
+		y,
+		width,
+		height,
+		zIndex: nextZIndex++,
+		startX: startX - x,
+		startY: startY - y,
+		endX: endX - x,
+		endY: endY - y,
+		color: '#000000',
+		lineWidth: 2,
+		arrowheadStyle: 'single'
+	};
+	elements.push(element);
+	selectedId = element.id;
+	return element;
 }

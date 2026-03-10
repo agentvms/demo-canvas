@@ -163,7 +163,7 @@
 		{@render children()}
 	{/if}
 
-	{#if isSelected}
+	{#if isSelected && element.type !== 'arrow'}
 		{#each resizeHandles as handle}
 			<!-- svelte-ignore a11y_no_static_element_interactions -->
 			<div
