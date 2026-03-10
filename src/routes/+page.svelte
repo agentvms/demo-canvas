@@ -3,6 +3,7 @@
 	import CanvasElement from '$lib/components/CanvasElement.svelte';
 	import TextElementComponent from '$lib/components/TextElement.svelte';
 	import ImageElementComponent from '$lib/components/ImageElement.svelte';
+	import ShapeElementComponent from '$lib/components/ShapeElement.svelte';
 	import Toolbar from '$lib/components/Toolbar.svelte';
 	import {
 		getElements,
@@ -10,7 +11,7 @@
 		deleteSelected,
 		deselectAll
 	} from '$lib/stores/canvas.svelte';
-	import type { TextElement, ImageElement } from '$lib/types';
+	import type { TextElement, ImageElement, RectangleElement, EllipseElement, LineElement } from '$lib/types';
 
 	const elements = $derived(getElements());
 
@@ -46,6 +47,12 @@
 				<TextElementComponent element={element as TextElement} />
 			{:else if element.type === 'image'}
 				<ImageElementComponent element={element as ImageElement} />
+			{:else if element.type === 'rectangle'}
+				<ShapeElementComponent element={element as RectangleElement} />
+			{:else if element.type === 'ellipse'}
+				<ShapeElementComponent element={element as EllipseElement} />
+			{:else if element.type === 'line'}
+				<ShapeElementComponent element={element as LineElement} />
 			{/if}
 		</CanvasElement>
 	{/each}

@@ -1,4 +1,4 @@
-import type { CanvasElement, TextElement, ImageElement, CanvasViewport } from '$lib/types';
+import type { CanvasElement, TextElement, ImageElement, RectangleElement, EllipseElement, LineElement, CanvasViewport } from '$lib/types';
 
 const MIN_ZOOM = 0.1;
 const MAX_ZOOM = 5.0;
@@ -57,6 +57,60 @@ export function addImage(x: number, y: number, src: string, alt: string = 'Image
 		src,
 		alt,
 		objectFit: 'contain'
+	};
+	elements.push(element);
+	selectedId = element.id;
+	return element;
+}
+
+export function addRectangle(x: number, y: number): RectangleElement {
+	const element: RectangleElement = {
+		id: generateId(),
+		type: 'rectangle',
+		x,
+		y,
+		width: 150,
+		height: 100,
+		zIndex: nextZIndex++,
+		fillColor: '#4a90d9',
+		strokeColor: '#2a6cb0',
+		strokeWidth: 2,
+		borderRadius: 0
+	};
+	elements.push(element);
+	selectedId = element.id;
+	return element;
+}
+
+export function addEllipse(x: number, y: number): EllipseElement {
+	const element: EllipseElement = {
+		id: generateId(),
+		type: 'ellipse',
+		x,
+		y,
+		width: 150,
+		height: 150,
+		zIndex: nextZIndex++,
+		fillColor: '#50c878',
+		strokeColor: '#36a85c',
+		strokeWidth: 2
+	};
+	elements.push(element);
+	selectedId = element.id;
+	return element;
+}
+
+export function addLine(x: number, y: number): LineElement {
+	const element: LineElement = {
+		id: generateId(),
+		type: 'line',
+		x,
+		y,
+		width: 200,
+		height: 2,
+		zIndex: nextZIndex++,
+		strokeColor: '#333333',
+		strokeWidth: 2
 	};
 	elements.push(element);
 	selectedId = element.id;

@@ -4,6 +4,9 @@
 		getSelectedId,
 		addText,
 		addImage,
+		addRectangle,
+		addEllipse,
+		addLine,
 		deleteSelected,
 		zoomTo,
 		resetView
@@ -41,6 +44,27 @@
 
 		// Reset the input so the same file can be selected again
 		input.value = '';
+	}
+
+	function handleAddRectangle() {
+		const centerX = window.innerWidth / 2;
+		const centerY = window.innerHeight / 2;
+		const canvasPos = screenToCanvas(centerX, centerY, viewport);
+		addRectangle(canvasPos.x - 75, canvasPos.y - 50);
+	}
+
+	function handleAddEllipse() {
+		const centerX = window.innerWidth / 2;
+		const centerY = window.innerHeight / 2;
+		const canvasPos = screenToCanvas(centerX, centerY, viewport);
+		addEllipse(canvasPos.x - 75, canvasPos.y - 75);
+	}
+
+	function handleAddLine() {
+		const centerX = window.innerWidth / 2;
+		const centerY = window.innerHeight / 2;
+		const canvasPos = screenToCanvas(centerX, centerY, viewport);
+		addLine(canvasPos.x - 100, canvasPos.y - 1);
 	}
 
 	function handleZoomIn() {
@@ -88,6 +112,32 @@
 		onchange={handleFileChange}
 		class="hidden-file-input"
 	/>
+
+	<div class="separator"></div>
+
+	<button
+		data-testid="toolbar-add-rectangle"
+		onclick={handleAddRectangle}
+		title="Add Rectangle"
+	>
+		&#9645;
+	</button>
+
+	<button
+		data-testid="toolbar-add-ellipse"
+		onclick={handleAddEllipse}
+		title="Add Ellipse"
+	>
+		&#9711;
+	</button>
+
+	<button
+		data-testid="toolbar-add-line"
+		onclick={handleAddLine}
+		title="Add Line"
+	>
+		&#9473;
+	</button>
 
 	<div class="separator"></div>
 

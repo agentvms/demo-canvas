@@ -6,7 +6,7 @@ export interface CanvasViewport {
 
 export interface BaseCanvasElement {
 	id: string;
-	type: 'text' | 'image';
+	type: 'text' | 'image' | 'rectangle' | 'ellipse' | 'line';
 	x: number;
 	y: number;
 	width: number;
@@ -29,4 +29,25 @@ export interface ImageElement extends BaseCanvasElement {
 	objectFit: 'cover' | 'contain' | 'fill';
 }
 
-export type CanvasElement = TextElement | ImageElement;
+export interface RectangleElement extends BaseCanvasElement {
+	type: 'rectangle';
+	fillColor: string;
+	strokeColor: string;
+	strokeWidth: number;
+	borderRadius: number;
+}
+
+export interface EllipseElement extends BaseCanvasElement {
+	type: 'ellipse';
+	fillColor: string;
+	strokeColor: string;
+	strokeWidth: number;
+}
+
+export interface LineElement extends BaseCanvasElement {
+	type: 'line';
+	strokeColor: string;
+	strokeWidth: number;
+}
+
+export type CanvasElement = TextElement | ImageElement | RectangleElement | EllipseElement | LineElement;
