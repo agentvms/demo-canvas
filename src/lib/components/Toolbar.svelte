@@ -6,7 +6,9 @@
 		addImage,
 		deleteSelected,
 		zoomTo,
-		resetView
+		resetView,
+		getActiveTool,
+		setActiveTool
 	} from '$lib/stores/canvas.svelte';
 	import { screenToCanvas } from '$lib/utils/coordinates';
 
@@ -15,6 +17,7 @@
 	const viewport = $derived(getViewport());
 	const selectedId = $derived(getSelectedId());
 	const zoomPercent = $derived(Math.round(viewport.zoom * 100));
+	const activeTool = $derived(getActiveTool());
 
 	function handleAddText() {
 		// Add text at center of current viewport
@@ -22,6 +25,10 @@
 		const centerY = window.innerHeight / 2;
 		const canvasPos = screenToCanvas(centerX, centerY, viewport);
 		addText(canvasPos.x - 100, canvasPos.y - 50);
+	}
+
+	function handleToggleArrow() {
+		setActiveTool(activeTool === 'arrow' ? 'select' : 'arrow');
 	}
 
 	function handleAddImage() {
@@ -71,6 +78,15 @@
 		title="Add Text"
 	>
 		T
+	</button>
+
+	<button
+		data-testid="toolbar-arrow"
+		class:active={activeTool === 'arrow'}
+		onclick={handleToggleArrow}
+		title="Draw Arrow"
+	>
+		&#8599;
 	</button>
 
 	<button
@@ -165,6 +181,12 @@
 
 	button:hover:not(:disabled) {
 		background: #e8e8e8;
+	}
+
+	button.active {
+		background: #4a90d9;
+		color: white;
+		border-color: #3a7bc8;
 	}
 
 	button:disabled {
